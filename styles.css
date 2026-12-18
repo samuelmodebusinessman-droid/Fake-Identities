@@ -1,3 +1,8 @@
+:root {
+  --border: 0.5px solid #111;
+  --grid-size: 28px;
+}
+
 * {
   box-sizing: border-box;
   border-radius: 0 !important;
@@ -5,7 +10,11 @@
 
 body {
   margin: 0;
-  background: #faf9f5;
+  background-color: #faf9f5;
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 17, 0.08) 0.5px, transparent 0.5px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.08) 0.5px, transparent 0.5px);
+  background-size: var(--grid-size) var(--grid-size);
   color: #111;
   font-family: "Helvetica Neue", Arial, sans-serif;
   line-height: 1.5;
@@ -30,7 +39,7 @@ h1 {
 }
 
 .panel {
-  border: 1px solid #111;
+  border: var(--border);
   padding: 1.25rem;
   margin-bottom: 1.5rem;
   background: #fff;
@@ -69,7 +78,7 @@ label {
 
 input {
   background: #fff;
-  border: 1px solid #111;
+  border: var(--border);
   padding: 0.5rem 0.6rem;
   font: inherit;
   color: #111;
@@ -78,7 +87,7 @@ input {
 button {
   background: #111;
   color: #faf9f5;
-  border: 1px solid #111;
+  border: var(--border);
   padding: 0.6rem 1.2rem;
   font: inherit;
   text-transform: uppercase;
@@ -102,13 +111,13 @@ button:disabled {
 }
 
 .error {
-  border: 1px solid #111;
+  border: var(--border);
   padding: 0.75rem 1rem;
   font-weight: bold;
 }
 
 .card {
-  border: 1px solid #111;
+  border: var(--border);
   padding: 1rem;
   margin-bottom: 1rem;
 }
@@ -147,9 +156,29 @@ summary {
   letter-spacing: 0.05em;
 }
 
+.key-details {
+  border: var(--border);
+  background: #fff;
+  padding: 0.75rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.key-details[open] summary {
+  margin-bottom: 0.75rem;
+}
+
+.key-details input {
+  width: 100%;
+}
+
+#key-status {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
 pre {
   background: #fff;
-  border: 1px solid #111;
+  border: var(--border);
   padding: 1rem;
   overflow-x: auto;
   font-size: 0.8rem;

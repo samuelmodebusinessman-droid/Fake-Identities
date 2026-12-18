@@ -15,10 +15,10 @@
 
     <section class="panel" aria-labelledby="config-title">
       <h2 id="config-title">Configuration</h2>
-      <div class="field">
-        <label for="api-key">Clé API Groq</label>
-        <input type="password" id="api-key" placeholder="gsk_..." autocomplete="off">
-      </div>
+      <details id="api-key-details" class="key-details">
+        <summary>Clé API Groq <span id="key-status"></span></summary>
+        <input type="password" id="api-key" aria-label="Clé API Groq" placeholder="gsk_..." autocomplete="off">
+      </details>
       <div class="field-row">
         <div class="field">
           <label for="count">Nombre d'identités</label>

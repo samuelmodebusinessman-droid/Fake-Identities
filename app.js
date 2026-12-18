@@ -34,6 +34,8 @@ Coherence rules (mandatory):
 Unless the user imposes a country, mix countries at random. Generate exactly the requested number of identities.`;
 
 const apiKeyInput = document.getElementById('api-key');
+const apiKeyDetails = document.getElementById('api-key-details');
+const keyStatus = document.getElementById('key-status');
 const countInput = document.getElementById('count');
 const countryInput = document.getElementById('country');
 const generateButton = document.getElementById('generate');
@@ -46,9 +48,14 @@ const copyButton = document.getElementById('copy');
 
 let currentRawJson = '';
 
-apiKeyInput.value = localStorage.getItem(STORAGE_KEY) || '';
+const savedKey = localStorage.getItem(STORAGE_KEY) || '';
+apiKeyInput.value = savedKey;
+keyStatus.textContent = savedKey ? '(enregistrée)' : '';
+if (!savedKey) apiKeyDetails.open = true;
 apiKeyInput.addEventListener('change', () => {
-  localStorage.setItem(STORAGE_KEY, apiKeyInput.value.trim());
+  const key = apiKeyInput.value.trim();
+  localStorage.setItem(STORAGE_KEY, key);
+  keyStatus.textContent = key ? '(enregistrée)' : '';
 });
 
 function showError(message) {
@@ -105,6 +112,7 @@ async function generate() {
     return;
   }
   localStorage.setItem(STORAGE_KEY, apiKey);
+  keyStatus.textContent = '(enregistrée)';
 
   const count = Math.min(10, Math.max(1, parseInt(countInput.value, 10) || 1));
   const country = countryInput.value.trim();
