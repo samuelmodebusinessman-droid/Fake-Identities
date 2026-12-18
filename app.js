@@ -78,10 +78,6 @@ const COUNTRIES = [
   ["ZA", "Afrique du Sud"], ["ZM", "Zambie"], ["ZW", "Zimbabwe"],
 ];
 
-function flagEmoji(code) {
-  return String.fromCodePoint(...[...code].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
-}
-
 const randomCountryOption = document.createElement('option');
 randomCountryOption.value = '';
 randomCountryOption.textContent = 'Tous les pays (aléatoire)';
@@ -89,7 +85,7 @@ countrySelect.append(randomCountryOption);
 for (const [code, name] of COUNTRIES) {
   const option = document.createElement('option');
   option.value = code;
-  option.textContent = `${flagEmoji(code)} ${name} (${code})`;
+  option.textContent = `${name} (${code})`;
   countrySelect.append(option);
 }
 
