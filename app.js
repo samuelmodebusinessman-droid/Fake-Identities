@@ -38,6 +38,9 @@ const apiKeyDetails = document.getElementById('api-key-details');
 const keyStatus = document.getElementById('key-status');
 const countInput = document.getElementById('count');
 const countrySelect = document.getElementById('country');
+const genderSelect = document.getElementById('gender');
+const ageGroupSelect = document.getElementById('age-group');
+const creativitySelect = document.getElementById('creativity');
 const generateButton = document.getElementById('generate');
 const statusEl = document.getElementById('status');
 const errorEl = document.getElementById('error');
@@ -189,9 +192,11 @@ async function generate() {
   const count = Math.min(10, Math.max(1, parseInt(countInput.value, 10) || 1));
   const countryEntry = COUNTRIES.find(([code]) => code === countrySelect.value);
   const noun = count > 1 ? 'identites' : 'identite';
-  const userPrompt = countryEntry
+  let userPrompt = countryEntry
     ? `Generate ${count} fictitious ${noun}. All profiles must be consistent with the country: ${countryEntry[1]} (${countryEntry[0]}).`
     : `Generate ${count} fictitious ${noun}, with a random mix of countries.`;
+  if (genderSelect.value) userPrompt += ` Each profile's sexe must be: ${genderSelect.value}.`;
+  if (ageGroupSelect.value) userPrompt += ` Each profile's date_naissance must make the person's age match: ${ageGroupSelect.value}.`;
 
   const extras = [...extraInputs].filter((el) => el.checked).map((el) => el.value);
   let systemPrompt = SYSTEM_PROMPT;
@@ -220,7 +225,7 @@ async function generate() {
           { role: 'user', content: userPrompt },
         ],
         response_format: { type: 'json_object' },
-        temperature: 0.9,
+        temperature: parseFloat(creativitySelect.value) || 0.9,
       }),
     });
 

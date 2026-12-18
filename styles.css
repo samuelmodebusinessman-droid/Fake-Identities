@@ -121,9 +121,36 @@ label.check {
 }
 
 input[type='checkbox'] {
-  width: auto;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
   margin: 0;
-  accent-color: #000;
+  padding: 0;
+  border: 1px solid #000;
+  border-radius: 0;
+  background: #fff;
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+}
+
+input[type='checkbox']::after {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  transform: scale(0);
+}
+
+input[type='checkbox']:checked {
+  background: #000;
+}
+
+input[type='checkbox']:checked::after {
+  transform: scale(1);
 }
 
 button {
