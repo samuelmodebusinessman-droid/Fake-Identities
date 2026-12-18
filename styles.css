@@ -90,12 +90,14 @@ label {
   letter-spacing: 0.05em;
 }
 
-input {
+input,
+select {
   background: #fff;
   border: var(--border);
   padding: 0.5rem 0.6rem;
   font: inherit;
   color: #111;
+  width: 100%;
 }
 
 button {
