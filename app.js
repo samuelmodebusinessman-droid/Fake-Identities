@@ -22,7 +22,8 @@ const SYSTEM_PROMPT = `You generate fictitious identities for test datasets. You
         "adresse": "street, postal code, city, country",
         "telephone": "phone number in the local format of the country",
         "email": "valid-looking email on a reserved fictional domain (example.com, example.org, example.net)"
-      }
+      },
+      "centres_interet": ["hobby 1", "hobby 2", "hobby 3"]
     }
   ]
 }
@@ -32,6 +33,7 @@ Coherence rules (mandatory):
 - nationalite and lieu_naissance must be consistent with pays: the birth city is a real city of that country.
 - Names, address, postal code, phone and email formats must match the country of the profile.
 - coordonnees.adresse city must be a real city of the same country.
+- centres_interet must list 3 hobbies/interests consistent with the profile (age, country, profession if present).
 Unless the user imposes a country, mix countries at random. Generate exactly the requested number of identities.`;
 
 const apiKeyInput = document.getElementById('api-key');
@@ -42,6 +44,7 @@ const genderSelect = document.getElementById('gender');
 const ageGroupSelect = document.getElementById('age-group');
 const creativitySelect = document.getElementById('creativity');
 const customPrompt = document.getElementById('custom-prompt');
+const nameLanguageSelect = document.getElementById('name-language');
 const generateButton = document.getElementById('generate');
 const statusEl = document.getElementById('status');
 const errorEl = document.getElementById('error');
@@ -201,6 +204,9 @@ function renderIdentities(identites) {
       ['Email', coordonnees.email],
       ['ID', identite.id],
     ];
+    if (Array.isArray(identite.centres_interet) && identite.centres_interet.length > 0) {
+      fields.push(['Centres interet', identite.centres_interet.join(', ')]);
+    }
     if (identite.profession) {
       fields.push(['Metier', identite.profession.metier], ['Employeur', identite.profession.employeur], ['Diplome', identite.profession.diplome]);
     }
@@ -310,6 +316,7 @@ async function generate() {
     : `Generate ${count} fictitious ${noun}, with a random mix of countries.`;
   if (genderSelect.value) userPrompt += ` Each profile's sexe must be: ${genderSelect.value}.`;
   if (ageGroupSelect.value) userPrompt += ` Each profile's date_naissance must make the person's age match: ${ageGroupSelect.value}.`;
+  if (nameLanguageSelect.value) userPrompt += ` First names and family names must be in ${nameLanguageSelect.value} language.`;
   const promptText = customPrompt.value.trim();
   if (promptText) userPrompt += ` The user requests these character traits or aspects: "${promptText}". Reflect them in the generated profile where relevant.`;
 

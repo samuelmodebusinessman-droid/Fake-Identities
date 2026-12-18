@@ -15,7 +15,7 @@ L'app appelle l'API Groq (modèle `openai/gpt-oss-120b`) directement depuis le n
 
 Chaque profil est cohérent avec son pays (nationalité, ville de naissance, formats locaux). Sans pays imposé, les profils sont tirés au sort internationalement.
 
-Options de configuration : choix du pays dans la liste, genre, tranche d'âge, créativité (température), prompt personnage libre, et cases « Champs en plus ». Une seule identité est générée à la fois. pour ajouter profession, données financières ou présence en ligne au JSON.
+Options de configuration : choix du pays dans la liste, langue des prénoms/noms, genre, tranche d'âge, créativité (température), prompt personnage libre, et cases « Champs en plus ». Une seule identité est générée à la fois. Chaque profil inclut aussi 3 centres d'intérêt. pour ajouter profession, données financières ou présence en ligne au JSON.
 
 Les cartes d'identité affichent un avatar ilustré via l'API DiceBear (style `avataaars`), avec repli sur un avatar SVG local si le service est injoignable.
 
