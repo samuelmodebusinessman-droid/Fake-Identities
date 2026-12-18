@@ -13,11 +13,6 @@
       <p class="subtitle">Identités fictives cohérentes — Groq / gpt-oss-120b</p>
     </header>
 
-    <div class="field prompt-fixed">
-      <label for="custom-prompt">Prompt personnage (optionnel)</label>
-      <textarea id="custom-prompt" rows="2" placeholder="Ex : chef cuisinier passionné, lunettes, amour du jazz..."></textarea>
-    </div>
-
     <div class="workspace">
       <section class="panel section-gauche" aria-labelledby="config-title">
         <h2 id="config-title">Configuration</h2>
@@ -85,22 +80,29 @@
     </div>
 
     <p id="error" class="error" role="alert" hidden></p>
+    <div class="field prompt-fixed">
+      <label for="custom-prompt">Prompt personnage (optionnel)</label>
+      <textarea id="custom-prompt" rows="2" placeholder="Ex : chef cuisinier passionné, lunettes, amour du jazz..."></textarea>
+    </div>
+
     <div class="action-bar">
       <button id="generate" type="button">Générer</button>
-      <button id="flip" class="flip-button" type="button" aria-label="Voir le résultat">
-        <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M2 8h11M9.5 3.5 14 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
-        </svg>
-      </button>
-      <button id="copy" type="button" aria-label="Copier le JSON" disabled>
-        <svg class="icon-copy" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">
-          <rect x="5" y="5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
-          <path d="M11 5V2H2v9h3" fill="none" stroke="currentColor" stroke-width="1.5"/>
-        </svg>
-        <svg class="icon-check" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M2 8l5 5L14 3" fill="none" stroke="currentColor" stroke-width="1.5"/>
-        </svg>
-      </button>
+      <div class="action-group">
+        <button id="flip" class="flip-button" type="button" aria-label="Voir le résultat">
+          <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M2 8h11M9.5 3.5 14 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </button>
+        <button id="copy" type="button" aria-label="Copier le JSON" disabled>
+          <svg class="icon-copy" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="5" y="5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M11 5V2H2v9h3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <svg class="icon-check" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M2 8l5 5L14 3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </main>
   <script src="app.js"></script>
