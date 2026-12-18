@@ -191,6 +191,16 @@ pre {
 
 .flip-button {
   display: none;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.flip-button svg {
+  transition: transform 0.2s;
+}
+
+.flip-button.flip-back svg {
+  transform: rotate(180deg);
 }
 
 @media (max-width: 760px) {
@@ -214,7 +224,7 @@ pre {
   }
 
   .flip-button {
-    display: block;
+    display: inline-flex;
     position: fixed;
     bottom: 1rem;
     left: 50%;

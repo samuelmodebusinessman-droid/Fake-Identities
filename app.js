@@ -174,6 +174,8 @@ async function generate() {
     renderIdentities(parsed.identites);
     resultsEl.classList.remove('is-empty');
     resultsEmptyEl.hidden = true;
+    mobileSection = 'droite';
+    applyMobileSection();
     statusEl.textContent = '';
   } catch (error) {
     showError(error.message || 'Une erreur est survenue.');
@@ -208,7 +210,8 @@ let mobileSection = mainEl.dataset.mobileSection || 'gauche';
 
 function applyMobileSection() {
   mainEl.dataset.mobileSection = mobileSection;
-  flipButton.textContent = mobileSection === 'gauche' ? 'Flip →' : '← Flip';
+  flipButton.classList.toggle('flip-back', mobileSection === 'droite');
+  flipButton.setAttribute('aria-label', mobileSection === 'gauche' ? 'Voir le résultat' : 'Voir la configuration');
 }
 
 flipButton.addEventListener('click', () => {

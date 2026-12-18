@@ -45,7 +45,12 @@
     </section>
 
     <p id="error" class="error" role="alert" hidden></p>
-    <button id="flip" class="flip-button" type="button">Flip →</button>
+    <button id="flip" class="flip-button" type="button" aria-label="Voir le résultat">
+      <span>Flip</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M2 8h11M9.5 3.5 14 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    </button>
   </main>
   <script src="app.js"></script>
 </body>
