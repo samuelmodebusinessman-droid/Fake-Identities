@@ -170,7 +170,11 @@ function renderIdentities(identites) {
     const avatar = document.createElement('img');
     avatar.className = 'avatar';
     avatar.alt = 'Avatar fictif';
-    avatar.src = `data:image/svg+xml;utf8,${encodeURIComponent(avatarSvg(identite.id || fullName))}`;
+    avatar.src = `https://api.dicebear.com/9.x/avataaars/svg?seed=${encodeURIComponent(identite.id || fullName)}`;
+    avatar.onerror = () => {
+      avatar.onerror = null;
+      avatar.src = `data:image/svg+xml;utf8,${encodeURIComponent(avatarSvg(identite.id || fullName))}`;
+    };
     const titleBlock = document.createElement('div');
     titleBlock.className = 'card-id-title';
     const title = document.createElement('h3');
