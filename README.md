@@ -19,4 +19,4 @@ Options de configuration : choix du pays dans la liste, nombre d'identités, gen
 
 Les cartes d'identité affichent un avatar ilustré via l'API DiceBear (style `avataaars`), avec repli sur un avatar SVG local si le service est injoignable.
 
-Les générations sont **sauvegardées automatiquement dans le localStorage** : l'historique (20 entrées maximum) est consultable via la liste « Historique » du panneau Résultat, et la dernière génération est restaurée au rechargement de la page. Une entrée peut être supprimée via le bouton corbeille à côté de la liste.
+Les générations sont **sauvegardées automatiquement dans le localStorage** : l'historique (20 entrées maximum) s'ouvre dans un panneau latéral via l'icône horloge en haut à gauche, et la dernière génération est restaurée au rechargement de la page. Chaque entrée peut être supprimée via son bouton corbeille.

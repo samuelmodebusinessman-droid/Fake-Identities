@@ -13,17 +13,23 @@
       <p class="subtitle">Identités fictives cohérentes — Groq / gpt-oss-120b</p>
     </header>
 
-    <div class="field history-fixed">
-      <label for="history">Historique</label>
-      <div class="history-row">
-        <select id="history"></select>
-        <button id="history-delete" type="button" aria-label="Supprimer l'entrée sélectionnée" title="Supprimer">
+    <button id="history-toggle" class="icon-button" type="button" aria-label="Ouvrir l'historique" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">
+        <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M8 4v4l3 2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    </button>
+    <aside id="history-drawer" class="history-drawer" aria-label="Historique">
+      <div class="history-drawer-header">
+        <h2>Historique</h2>
+        <button id="history-close" class="icon-button" type="button" aria-label="Fermer l'historique">
           <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">
-            <path d="M2 4h12M6 4V2h4v2M4 4l1 10h6l1-10M6.5 7v4M9.5 7v4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5"/>
           </svg>
         </button>
       </div>
-    </div>
+      <div id="history-list"></div>
+    </aside>
 
     <div class="workspace">
       <section class="panel section-gauche" aria-labelledby="config-title">
@@ -92,7 +98,6 @@
       <label for="custom-prompt">Prompt personnage (optionnel)</label>
       <textarea id="custom-prompt" rows="2" placeholder="Ex : chef cuisinier passionné, lunettes, amour du jazz..."></textarea>
     </div>
-
     <div class="action-bar">
       <button id="generate" type="button">Générer</button>
       <div class="action-group">

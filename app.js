@@ -52,8 +52,10 @@ const copyButton = document.getElementById('copy');
 const resultsEmptyEl = document.getElementById('results-empty');
 const mainEl = document.getElementById('app');
 const flipButton = document.getElementById('flip');
-const historySelect = document.getElementById('history');
-const historyDeleteButton = document.getElementById('history-delete');
+const historyToggle = document.getElementById('history-toggle');
+const historyDrawer = document.getElementById('history-drawer');
+const historyClose = document.getElementById('history-close');
+const historyList = document.getElementById('history-list');
 
 let currentRawJson = '';
 
@@ -238,23 +240,49 @@ function saveToHistory(data) {
   return entry;
 }
 
-function refreshHistorySelect(selectedId) {
-  historySelect.textContent = '';
+function refreshHistoryList() {
+  historyList.textContent = '';
   const history = loadHistory();
   if (history.length === 0) {
-    const option = document.createElement('option');
-    option.textContent = 'Aucun historique';
-    option.disabled = true;
-    historySelect.append(option);
+    const empty = document.createElement('p');
+    empty.className = 'status';
+    empty.textContent = 'Aucun historique';
+    historyList.append(empty);
     return;
   }
   for (const entry of history) {
-    const option = document.createElement('option');
-    option.value = entry.id;
-    option.textContent = `${new Date(entry.date).toLocaleString('fr-FR')} — ${entry.count} identité(s)`;
-    historySelect.append(option);
+    const item = document.createElement('div');
+    item.className = 'history-item';
+    const entryButton = document.createElement('button');
+    entryButton.className = 'history-entry';
+    entryButton.type = 'button';
+    entryButton.textContent = `${new Date(entry.date).toLocaleString('fr-FR')} — ${entry.count} identité(s)`;
+    entryButton.addEventListener('click', () => {
+      displayEntry(entry);
+      closeHistory();
+    });
+    const deleteButton = document.createElement('button');
+    deleteButton.className = 'history-entry-delete';
+    deleteButton.type = 'button';
+    deleteButton.setAttribute('aria-label', 'Supprimer');
+    deleteButton.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M6 4V2h4v2M4 4l1 10h6l1-10M6.5 7v4M9.5 7v4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+    deleteButton.addEventListener('click', () => {
+      if (!confirm('Supprimer cette entrée de l’historique ?')) return;
+      deleteHistoryEntry(entry.id);
+    });
+    item.append(entryButton, deleteButton);
+    historyList.append(item);
   }
-  if (selectedId) historySelect.value = selectedId;
+}
+
+function openHistory() {
+  historyDrawer.classList.add('open');
+  historyToggle.setAttribute('aria-expanded', 'true');
+}
+
+function closeHistory() {
+  historyDrawer.classList.remove('open');
+  historyToggle.setAttribute('aria-expanded', 'false');
 }
 
 function displayEntry(entry) {
@@ -342,7 +370,7 @@ async function generate() {
 
     const entry = saveToHistory(parsed);
     displayEntry(entry);
-    refreshHistorySelect(entry.id);
+    refreshHistoryList();
     mobileSection = 'droite';
     applyMobileSection();
     statusEl.textContent = '';
@@ -370,17 +398,20 @@ copyButton.addEventListener('click', async () => {
   setTimeout(() => copyButton.classList.remove('copied'), 2000);
 });
 
-historySelect.addEventListener('change', () => {
-  const entry = loadHistory().find((e) => e.id === historySelect.value);
-  if (entry) displayEntry(entry);
+historyToggle.addEventListener('click', () => {
+  if (historyDrawer.classList.contains('open')) {
+    closeHistory();
+  } else {
+    openHistory();
+  }
 });
+historyClose.addEventListener('click', closeHistory);
 
 function deleteHistoryEntry(id) {
   const history = loadHistory().filter((e) => e.id !== id);
   localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
-  refreshHistorySelect();
+  refreshHistoryList();
   if (history.length > 0) {
-    historySelect.value = history[0].id;
     displayEntry(history[0]);
   } else {
     currentRawJson = '';
@@ -390,12 +421,6 @@ function deleteHistoryEntry(id) {
     copyButton.disabled = true;
   }
 }
-
-historyDeleteButton.addEventListener('click', () => {
-  const id = historySelect.value;
-  if (!id || !confirm('Supprimer cette entrée de l’historique ?')) return;
-  deleteHistoryEntry(id);
-});
 
 generateButton.addEventListener('click', generate);
 
@@ -415,8 +440,7 @@ flipButton.addEventListener('click', () => {
 applyMobileSection();
 
 const storedHistory = loadHistory();
-refreshHistorySelect();
+refreshHistoryList();
 if (storedHistory.length > 0) {
-  historySelect.value = storedHistory[0].id;
   displayEntry(storedHistory[0]);
 }
