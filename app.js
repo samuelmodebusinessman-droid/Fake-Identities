@@ -45,6 +45,9 @@ const resultsEl = document.getElementById('results');
 const cardsEl = document.getElementById('cards');
 const rawJsonEl = document.getElementById('raw-json');
 const copyButton = document.getElementById('copy');
+const resultsEmptyEl = document.getElementById('results-empty');
+const mainEl = document.getElementById('app');
+const flipButton = document.getElementById('flip');
 
 let currentRawJson = '';
 
@@ -122,7 +125,8 @@ async function generate() {
     : `Generate ${count} fictitious ${noun}, with a random mix of countries.`;
 
   generateButton.disabled = true;
-  resultsEl.hidden = true;
+  resultsEl.classList.add('is-empty');
+  resultsEmptyEl.hidden = false;
   statusEl.textContent = 'Generation en cours...';
 
   try {
@@ -168,7 +172,8 @@ async function generate() {
     currentRawJson = JSON.stringify(parsed, null, 2);
     rawJsonEl.textContent = currentRawJson;
     renderIdentities(parsed.identites);
-    resultsEl.hidden = false;
+    resultsEl.classList.remove('is-empty');
+    resultsEmptyEl.hidden = true;
     statusEl.textContent = '';
   } catch (error) {
     showError(error.message || 'Une erreur est survenue.');
@@ -198,3 +203,17 @@ copyButton.addEventListener('click', async () => {
 });
 
 generateButton.addEventListener('click', generate);
+
+let mobileSection = mainEl.dataset.mobileSection || 'gauche';
+
+function applyMobileSection() {
+  mainEl.dataset.mobileSection = mobileSection;
+  flipButton.textContent = mobileSection === 'gauche' ? 'Flip →' : '← Flip';
+}
+
+flipButton.addEventListener('click', () => {
+  mobileSection = mobileSection === 'gauche' ? 'droite' : 'gauche';
+  applyMobileSection();
+});
+
+applyMobileSection();

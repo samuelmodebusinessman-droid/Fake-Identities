@@ -7,13 +7,13 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main>
+  <main id="app" data-mobile-section="gauche">
     <header>
       <h1>Fake Identities</h1>
       <p class="subtitle">Identités fictives cohérentes — Groq / gpt-oss-120b</p>
     </header>
 
-    <section class="panel" aria-labelledby="config-title">
+    <section class="panel section-gauche" aria-labelledby="config-title">
       <h2 id="config-title">Configuration</h2>
       <details id="api-key-details" class="key-details">
         <summary>Clé API Groq <span id="key-status"></span></summary>
@@ -33,8 +33,9 @@
       <p id="status" class="status" role="status"></p>
     </section>
 
-    <section id="results" class="panel" hidden aria-labelledby="results-title">
+    <section id="results" class="panel section-droite is-empty" aria-labelledby="results-title">
       <h2 id="results-title">Résultat</h2>
+      <p id="results-empty" class="status">Aucun résultat pour l'instant — lance une génération.</p>
       <div id="cards"></div>
       <details>
         <summary>JSON brut</summary>
@@ -44,6 +45,7 @@
     </section>
 
     <p id="error" class="error" role="alert" hidden></p>
+    <button id="flip" class="flip-button" type="button">Flip →</button>
   </main>
   <script src="app.js"></script>
 </body>
