@@ -390,6 +390,27 @@ pre {
   margin: 0;
 }
 
+.history-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.history-row select {
+  flex: 1;
+  min-width: 0;
+}
+
+#history-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  flex: none;
+}
+
 .flip-button svg {
   transition: transform 0.2s;
 }

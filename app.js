@@ -53,6 +53,7 @@ const resultsEmptyEl = document.getElementById('results-empty');
 const mainEl = document.getElementById('app');
 const flipButton = document.getElementById('flip');
 const historySelect = document.getElementById('history');
+const historyDeleteButton = document.getElementById('history-delete');
 
 let currentRawJson = '';
 
@@ -372,6 +373,28 @@ copyButton.addEventListener('click', async () => {
 historySelect.addEventListener('change', () => {
   const entry = loadHistory().find((e) => e.id === historySelect.value);
   if (entry) displayEntry(entry);
+});
+
+function deleteHistoryEntry(id) {
+  const history = loadHistory().filter((e) => e.id !== id);
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+  refreshHistorySelect();
+  if (history.length > 0) {
+    historySelect.value = history[0].id;
+    displayEntry(history[0]);
+  } else {
+    currentRawJson = '';
+    rawJsonEl.textContent = '';
+    cardsEl.textContent = '';
+    resultsEmptyEl.hidden = false;
+    copyButton.disabled = true;
+  }
+}
+
+historyDeleteButton.addEventListener('click', () => {
+  const id = historySelect.value;
+  if (!id || !confirm('Supprimer cette entrée de l’historique ?')) return;
+  deleteHistoryEntry(id);
 });
 
 generateButton.addEventListener('click', generate);
