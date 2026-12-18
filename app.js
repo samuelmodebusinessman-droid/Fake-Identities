@@ -89,6 +89,23 @@ for (const [code, name] of COUNTRIES) {
   countrySelect.append(option);
 }
 
+const extraInputs = document.querySelectorAll('input[name="extra"]');
+
+const EXTRA_FIELDS = {
+  profession: {
+    schema: '"profession": { "metier": "job title", "employeur": "employer", "anciennete": "years of experience", "diplome": "highest degree" }',
+    rule: 'metier and employeur must fit the profile country and age',
+  },
+  financier: {
+    schema: '"financier": { "iban": "fictional IBAN in the local format of the profile country", "carte": "fictional 16-digit card number" }',
+    rule: 'all financial values must be fictional and in the local format of the profile country',
+  },
+  en_ligne: {
+    schema: '"en_ligne": { "pseudos": ["fictional username"], "reseaux": ["fictional network name"] }',
+    rule: 'pseudos must be consistent with the identity first and last names',
+  },
+};
+
 const savedKey = localStorage.getItem(STORAGE_KEY) || '';
 apiKeyInput.value = savedKey;
 keyStatus.textContent = savedKey ? '(enregistrée)' : '';
@@ -137,6 +154,15 @@ function renderIdentities(identites) {
       ['Email', coordonnees.email],
       ['ID', identite.id],
     ];
+    if (identite.profession) {
+      fields.push(['Metier', identite.profession.metier], ['Employeur', identite.profession.employeur], ['Diplome', identite.profession.diplome]);
+    }
+    if (identite.financier) {
+      fields.push(['IBAN', identite.financier.iban], ['Carte', identite.financier.carte]);
+    }
+    if (identite.en_ligne) {
+      fields.push(['Pseudos', (identite.en_ligne.pseudos || []).join(', ')], ['Reseaux', (identite.en_ligne.reseaux || []).join(', ')]);
+    }
     for (const [label, value] of fields) {
       const dt = document.createElement('dt');
       dt.textContent = label;
@@ -167,6 +193,13 @@ async function generate() {
     ? `Generate ${count} fictitious ${noun}. All profiles must be consistent with the country: ${countryEntry[1]} (${countryEntry[0]}).`
     : `Generate ${count} fictitious ${noun}, with a random mix of countries.`;
 
+  const extras = [...extraInputs].filter((el) => el.checked).map((el) => el.value);
+  let systemPrompt = SYSTEM_PROMPT;
+  if (extras.length > 0) {
+    const additions = extras.map((key) => `- Add "${EXTRA_FIELDS[key].schema}" to each identity object. Rule: ${EXTRA_FIELDS[key].rule}.`);
+    systemPrompt = `${SYSTEM_PROMPT.replace('with this exact shape', 'with at least this shape')}\n\nAdditional fields requested by the user (add them to EACH identity object, alongside the base fields):\n${additions.join('\n')}`;
+  }
+
   generateButton.disabled = true;
   cardsEl.textContent = '';
   currentRawJson = '';
@@ -183,7 +216,7 @@ async function generate() {
       body: JSON.stringify({
         model: MODEL,
         messages: [
-          { role: 'system', content: SYSTEM_PROMPT },
+          { role: 'system', content: systemPrompt },
           { role: 'user', content: userPrompt },
         ],
         response_format: { type: 'json_object' },

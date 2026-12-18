@@ -106,6 +106,26 @@ select {
   width: 100%;
 }
 
+.group-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+label.check {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-transform: none;
+  font-size: 0.85rem;
+}
+
+input[type='checkbox'] {
+  width: auto;
+  margin: 0;
+  accent-color: #000;
+}
+
 button {
   background: #000;
   color: #fff;

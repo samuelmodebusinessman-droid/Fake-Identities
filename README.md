@@ -14,3 +14,5 @@ L'app appelle l'API Groq (modèle `openai/gpt-oss-120b`) directement depuis le n
 - **Coordonnées** : adresse, téléphone et email fictif aux formats du pays du profil.
 
 Chaque profil est cohérent avec son pays (nationalité, ville de naissance, formats locaux). Sans pays imposé, les profils sont tirés au sort internationalement.
+
+Options de configuration : choix du pays dans la liste, nombre d'identités, et cases « Champs en plus » pour ajouter profession, données financières ou présence en ligne au JSON.
