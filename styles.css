@@ -30,7 +30,7 @@ main#app {
   height: 100%;
   max-width: 1100px;
   margin: 0 auto;
-  padding: 4rem 1rem 13rem;
+  padding: 1rem 1rem 13rem;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -224,6 +224,7 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  margin-left: auto;
 }
 
 .status {
@@ -347,7 +348,7 @@ pre {
   left: 0;
   right: 0;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem 1rem;
@@ -393,13 +394,6 @@ pre {
   height: 2.75rem;
   padding: 0;
   flex: none;
-}
-
-#history-toggle {
-  position: fixed;
-  top: 0.75rem;
-  left: 1rem;
-  z-index: 21;
 }
 
 .history-drawer {
@@ -476,7 +470,11 @@ pre {
 
 @media (max-width: 760px) {
   main#app {
-    padding: 4rem 0.75rem 13rem;
+    padding: 1rem 0.75rem 13rem;
+  }
+
+  #generate {
+    min-width: 8rem;
   }
 
   .workspace {

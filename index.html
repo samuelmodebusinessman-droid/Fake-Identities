@@ -13,12 +13,6 @@
       <p class="subtitle">Identités fictives cohérentes — Groq / gpt-oss-120b</p>
     </header>
 
-    <button id="history-toggle" class="icon-button" type="button" aria-label="Ouvrir l'historique" aria-expanded="false">
-      <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">
-        <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
-        <path d="M8 4v4l3 2" fill="none" stroke="currentColor" stroke-width="1.5"/>
-      </svg>
-    </button>
     <aside id="history-drawer" class="history-drawer" aria-label="Historique">
       <div class="history-drawer-header">
         <h2>Historique</h2>
@@ -37,7 +31,18 @@
         <div class="config-grid">
           <div class="field">
             <label for="count">Nombre d'identités</label>
-            <input type="number" id="count" min="1" max="10" value="1">
+            <select id="count">
+              <option value="1" selected>1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+            </select>
           </div>
           <div class="field">
             <label for="country">Pays (optionnel)</label>
@@ -99,6 +104,12 @@
       <textarea id="custom-prompt" rows="2" placeholder="Ex : chef cuisinier passionné, lunettes, amour du jazz..."></textarea>
     </div>
     <div class="action-bar">
+      <button id="history-toggle" class="icon-button" type="button" aria-label="Ouvrir l'historique" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M8 4v4l3 2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </button>
       <button id="generate" type="button">Générer</button>
       <div class="action-group">
         <button id="flip" class="flip-button" type="button" aria-label="Voir le résultat">
