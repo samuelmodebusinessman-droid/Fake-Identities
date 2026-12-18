@@ -18,3 +18,5 @@ Chaque profil est cohérent avec son pays (nationalité, ville de naissance, for
 Options de configuration : choix du pays dans la liste, nombre d'identités, genre, tranche d'âge, créativité (température), prompt personnage libre, et cases « Champs en plus » pour ajouter profession, données financières ou présence en ligne au JSON.
 
 Les cartes d'identité affichent un avatar ilustré via l'API DiceBear (style `avataaars`), avec repli sur un avatar SVG local si le service est injoignable.
+
+Les générations sont **sauvegardées automatiquement dans le localStorage** : l'historique (20 entrées maximum) est consultable via la liste « Historique » du panneau Résultat, et la dernière génération est restaurée au rechargement de la page.

@@ -1,6 +1,7 @@
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const MODEL = 'openai/gpt-oss-120b';
 const STORAGE_KEY = 'fake-identities.groq-api-key';
+const HISTORY_KEY = 'fake-identities.history';
 
 const SYSTEM_PROMPT = `You generate fictitious identities for test datasets. You return ONLY a JSON object, no markdown, no commentary, with this exact shape:
 {
@@ -51,6 +52,7 @@ const copyButton = document.getElementById('copy');
 const resultsEmptyEl = document.getElementById('results-empty');
 const mainEl = document.getElementById('app');
 const flipButton = document.getElementById('flip');
+const historySelect = document.getElementById('history');
 
 let currentRawJson = '';
 
@@ -219,6 +221,49 @@ function renderIdentities(identites) {
   }
 }
 
+function loadHistory() {
+  try {
+    return JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveToHistory(data) {
+  const entry = { id: String(Date.now()), date: new Date().toISOString(), count: data.identites.length, data };
+  const history = loadHistory();
+  history.unshift(entry);
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, 20)));
+  return entry;
+}
+
+function refreshHistorySelect(selectedId) {
+  historySelect.textContent = '';
+  const history = loadHistory();
+  if (history.length === 0) {
+    const option = document.createElement('option');
+    option.textContent = 'Aucun historique';
+    option.disabled = true;
+    historySelect.append(option);
+    return;
+  }
+  for (const entry of history) {
+    const option = document.createElement('option');
+    option.value = entry.id;
+    option.textContent = `${new Date(entry.date).toLocaleString('fr-FR')} — ${entry.count} identité(s)`;
+    historySelect.append(option);
+  }
+  if (selectedId) historySelect.value = selectedId;
+}
+
+function displayEntry(entry) {
+  currentRawJson = JSON.stringify(entry.data, null, 2);
+  rawJsonEl.textContent = currentRawJson;
+  renderIdentities(entry.data.identites);
+  resultsEmptyEl.hidden = true;
+  copyButton.disabled = false;
+}
+
 async function generate() {
   clearError();
   const apiKey = apiKeyInput.value.trim();
@@ -294,11 +339,9 @@ async function generate() {
       throw new Error('Format JSON inattendu de la part du modele.');
     }
 
-    currentRawJson = JSON.stringify(parsed, null, 2);
-    rawJsonEl.textContent = currentRawJson;
-    copyButton.disabled = false;
-    renderIdentities(parsed.identites);
-    resultsEmptyEl.hidden = true;
+    const entry = saveToHistory(parsed);
+    displayEntry(entry);
+    refreshHistorySelect(entry.id);
     mobileSection = 'droite';
     applyMobileSection();
     statusEl.textContent = '';
@@ -314,7 +357,6 @@ copyButton.addEventListener('click', async () => {
   if (!currentRawJson) return;
   try {
     await navigator.clipboard.writeText(currentRawJson);
-    copyButton.textContent = 'Copie !';
   } catch (_) {
     const textarea = document.createElement('textarea');
     textarea.value = currentRawJson;
@@ -322,11 +364,14 @@ copyButton.addEventListener('click', async () => {
     textarea.select();
     document.execCommand('copy');
     textarea.remove();
-    copyButton.textContent = 'Copie !';
   }
-  setTimeout(() => {
-    copyButton.textContent = 'Copier le JSON';
-  }, 2000);
+  copyButton.classList.add('copied');
+  setTimeout(() => copyButton.classList.remove('copied'), 2000);
+});
+
+historySelect.addEventListener('change', () => {
+  const entry = loadHistory().find((e) => e.id === historySelect.value);
+  if (entry) displayEntry(entry);
 });
 
 generateButton.addEventListener('click', generate);
@@ -345,3 +390,10 @@ flipButton.addEventListener('click', () => {
 });
 
 applyMobileSection();
+
+const storedHistory = loadHistory();
+refreshHistorySelect();
+if (storedHistory.length > 0) {
+  historySelect.value = storedHistory[0].id;
+  displayEntry(storedHistory[0]);
+}

@@ -70,6 +70,10 @@
 
       <section id="results" class="panel section-droite" aria-labelledby="results-title">
         <h2 id="results-title">Résultat</h2>
+        <div class="field history-field">
+          <label for="history">Historique</label>
+          <select id="history"></select>
+        </div>
         <p id="results-empty" class="status">Aucun résultat pour l'instant — lance une génération.</p>
         <div id="cards"></div>
         <details>
@@ -83,12 +87,19 @@
     <div class="action-bar">
       <button id="generate" type="button">Générer</button>
       <button id="flip" class="flip-button" type="button" aria-label="Voir le résultat">
-        <span>Flip</span>
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">
           <path d="M2 8h11M9.5 3.5 14 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
         </svg>
       </button>
-      <button id="copy" type="button" disabled>Copier le JSON</button>
+      <button id="copy" type="button" aria-label="Copier le JSON" disabled>
+        <svg class="icon-copy" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">
+          <rect x="5" y="5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M11 5V2H2v9h3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <svg class="icon-check" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M2 8l5 5L14 3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </button>
     </div>
   </main>
   <script src="app.js"></script>
