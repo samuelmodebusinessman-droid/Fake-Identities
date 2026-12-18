@@ -1,6 +1,6 @@
 :root {
   --border: 0.5px solid #111;
-  --grid-size: 24px;
+  --grid-size: 40px;
 }
 
 * {
@@ -12,8 +12,8 @@ body {
   margin: 0;
   background-color: #faf9f5;
   background-image:
-    linear-gradient(to right, rgba(0, 0, 0, 0.2) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 1px, transparent 1px);
+    linear-gradient(to right, rgba(0, 0, 0, 0.25) 0.5px, transparent 0.5px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.25) 0.5px, transparent 0.5px);
   background-size: var(--grid-size) var(--grid-size);
   color: #111;
   font-family: "Helvetica Neue", Arial, sans-serif;
@@ -42,7 +42,7 @@ h1 {
   border: var(--border);
   padding: 1.25rem;
   margin-bottom: 1.5rem;
-  background: transparent;
+  background: #fff;
 }
 
 .panel.is-empty {
