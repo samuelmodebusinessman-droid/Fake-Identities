@@ -41,6 +41,7 @@ const countrySelect = document.getElementById('country');
 const genderSelect = document.getElementById('gender');
 const ageGroupSelect = document.getElementById('age-group');
 const creativitySelect = document.getElementById('creativity');
+const customPrompt = document.getElementById('custom-prompt');
 const generateButton = document.getElementById('generate');
 const statusEl = document.getElementById('status');
 const errorEl = document.getElementById('error');
@@ -236,6 +237,8 @@ async function generate() {
     : `Generate ${count} fictitious ${noun}, with a random mix of countries.`;
   if (genderSelect.value) userPrompt += ` Each profile's sexe must be: ${genderSelect.value}.`;
   if (ageGroupSelect.value) userPrompt += ` Each profile's date_naissance must make the person's age match: ${ageGroupSelect.value}.`;
+  const promptText = customPrompt.value.trim();
+  if (promptText) userPrompt += ` The user requests these character traits or aspects: "${promptText}". Reflect them in the generated profile where relevant.`;
 
   const extras = [...extraInputs].filter((el) => el.checked).map((el) => el.value);
   let systemPrompt = SYSTEM_PROMPT;

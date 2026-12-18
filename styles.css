@@ -87,6 +87,7 @@ h2 {
 
 .config-grid > * {
   margin: 0;
+  min-width: 0;
 }
 
 .config-span {
@@ -100,13 +101,19 @@ label {
 }
 
 input,
-select {
+select,
+textarea {
   background: #fff;
   border: var(--border);
   padding: 0.5rem 0.6rem;
   font: inherit;
   color: #111;
   width: 100%;
+  min-width: 0;
+}
+
+textarea {
+  resize: none;
 }
 
 select {
