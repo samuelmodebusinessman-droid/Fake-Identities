@@ -25,3 +25,9 @@ L'app appelle l'API Groq (modèle `openai/gpt-oss-120b`) directement depuis le n
 Options : pays dans la liste, langue des prénoms/noms, genre, tranche d'âge, créativité (température), prompt personnage libre, cases « Champs en plus » (profession, financier, présence en ligne). Une seule identité est générée à la fois.
 
 Les générations sont sauvegardées automatiquement dans le localStorage (historique 20 entrées, panneau latéral via l'icône horloge, suppression possible). Dernière génération restaurée au rechargement.
+
+## Fonctionnalités
+- **Télécharger JSON** : télécharge le JSON généré en fichier `.json`
+- **Export CSV** : exporte l'identité en fichier `.csv` pour tableurs
+- **Thème sombre** : bascule clair/sombre, mémorisée dans le localStorage
+- **Favoris** : étoile sur chaque carte, panneau latéral dédié

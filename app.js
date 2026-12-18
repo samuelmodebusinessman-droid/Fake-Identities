@@ -2,6 +2,8 @@ const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const MODEL = 'openai/gpt-oss-120b';
 const STORAGE_KEY = 'fake-identities.groq-api-key';
 const HISTORY_KEY = 'fake-identities.history';
+const THEME_KEY = 'fake-identities.theme';
+const FAVORITES_KEY = 'fake-identities.favorites';
 
 const SYSTEM_PROMPT = `You generate fictitious identities for test datasets. You return ONLY a JSON object, no markdown, no commentary, with this exact shape:
 {
@@ -58,8 +60,16 @@ const historyToggle = document.getElementById('history-toggle');
 const historyDrawer = document.getElementById('history-drawer');
 const historyClose = document.getElementById('history-close');
 const historyList = document.getElementById('history-list');
+const downloadJsonButton = document.getElementById('download-json');
+const exportCsvButton = document.getElementById('export-csv');
+const favoritesToggle = document.getElementById('favorites-toggle');
+const favoritesDrawer = document.getElementById('favorites-drawer');
+const favoritesClose = document.getElementById('favorites-close');
+const favoritesList = document.getElementById('favorites-list');
+const themeToggle = document.getElementById('theme-toggle');
 
 let currentRawJson = '';
+let currentEntry = null;
 
 const COUNTRIES = [
   ["AD", "Andorre"], ["AE", "Émirats arabes unis"], ["AF", "Afghanistan"], ["AG", "Antigua-et-Barbuda"], ["AI", "Anguilla"], ["AL", "Albanie"], ["AM", "Arménie"], ["AO", "Angola"], ["AQ", "Antarctique"], ["AR", "Argentine"], ["AS", "Samoa américaines"], ["AT", "Autriche"], ["AU", "Australie"], ["AW", "Aruba"], ["AX", "Îles Åland"], ["AZ", "Azerbaïdjan"],
@@ -191,7 +201,15 @@ function renderIdentities(identites) {
     badge.className = 'country-badge';
     badge.textContent = identite.pays || '?';
     titleBlock.append(title, badge);
-    header.append(avatar, titleBlock);
+    const star = document.createElement('button');
+    star.className = 'favorite-star';
+    star.type = 'button';
+    star.dataset.identityId = identite.id || fullName;
+    star.setAttribute('aria-label', 'Ajouter ou retirer des favoris');
+    star.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l2 4.2 4.5.6-3.3 3.2.8 4.5L8 11.8l-4 2.2.8-4.5L1.5 6.3l4.5-.6z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
+    if (isFavorite(star.dataset.identityId)) star.classList.add('active');
+    star.addEventListener('click', () => toggleFavorite(identite, star.dataset.identityId));
+    header.append(avatar, titleBlock, star);
 
     const dl = document.createElement('dl');
     const fields = [
@@ -291,6 +309,7 @@ function closeHistory() {
 }
 
 function displayEntry(entry) {
+  currentEntry = entry;
   currentRawJson = JSON.stringify(entry.data, null, 2);
   rawJsonEl.textContent = currentRawJson;
   renderIdentities(entry.data.identites);
@@ -450,3 +469,163 @@ refreshHistoryList();
 if (storedHistory.length > 0) {
   displayEntry(storedHistory[0]);
 }
+
+function downloadFile(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function identityToCsv(identite) {
+  const civil = identite.etat_civil || {};
+  const coordonnees = identite.coordonnees || {};
+  const row = {
+    id: identite.id || '',
+    pays: identite.pays || '',
+    nom: civil.nom || '',
+    prenom: civil.prenom || '',
+    sexe: civil.sexe || '',
+    date_naissance: civil.date_naissance || '',
+    lieu_naissance: civil.lieu_naissance || '',
+    nationalite: civil.nationalite || '',
+    signe_astrologique: civil.signe_astrologique || '',
+    adresse: coordonnees.adresse || '',
+    telephone: coordonnees.telephone || '',
+    email: coordonnees.email || '',
+    centres_interet: Array.isArray(identite.centres_interet) ? identite.centres_interet.join(' | ') : '',
+  };
+  if (identite.profession) {
+    row.metier = identite.profession.metier || '';
+    row.employeur = identite.profession.employeur || '';
+  }
+  if (identite.financier) {
+    row.iban = identite.financier.iban || '';
+    row.carte = identite.financier.carte || '';
+  }
+  if (identite.en_ligne) {
+    row.pseudos = Array.isArray(identite.en_ligne.pseudos) ? identite.en_ligne.pseudos.join(' | ') : '';
+    row.reseaux = Array.isArray(identite.en_ligne.reseaux) ? identite.en_ligne.reseaux.join(' | ') : '';
+  }
+  const headers = Object.keys(row);
+  const escape = (value) => `"${String(value).replace(/"/g, '""')}"`;
+  return [headers.join(','), headers.map((h) => escape(row[h])).join(',')].join('\n');
+}
+
+function loadFavorites() {
+  try {
+    return JSON.parse(localStorage.getItem(FAVORITES_KEY)) || [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function isFavorite(key) {
+  return loadFavorites().some((fav) => fav.id === key);
+}
+
+function updateFavoriteStars() {
+  document.querySelectorAll('.favorite-star').forEach((star) => {
+    star.classList.toggle('active', isFavorite(star.dataset.identityId));
+  });
+}
+
+function toggleFavorite(identite, key) {
+  const favorites = loadFavorites();
+  const index = favorites.findIndex((fav) => fav.id === key);
+  if (index >= 0) {
+    favorites.splice(index, 1);
+  } else {
+    favorites.unshift({ id: key, date: new Date().toISOString(), data: { identites: [identite] } });
+  }
+  localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+  renderFavoritesList();
+  updateFavoriteStars();
+}
+
+function renderFavoritesList() {
+  favoritesList.textContent = '';
+  const favorites = loadFavorites();
+  if (favorites.length === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'status';
+    empty.textContent = 'Aucun favori';
+    favoritesList.append(empty);
+    return;
+  }
+  for (const fav of favorites) {
+    const item = document.createElement('div');
+    item.className = 'history-item';
+    const entryButton = document.createElement('button');
+    entryButton.className = 'history-entry';
+    entryButton.type = 'button';
+    const identite = fav.data.identites[0] || {};
+    const civil = identite.etat_civil || {};
+    entryButton.textContent = `${civil.prenom || ''} ${civil.nom || ''} — ${new Date(fav.date).toLocaleDateString('fr-FR')}`.trim();
+    entryButton.addEventListener('click', () => {
+      displayEntry(fav);
+      closeFavorites();
+    });
+    const removeButton = document.createElement('button');
+    removeButton.className = 'history-entry-delete';
+    removeButton.type = 'button';
+    removeButton.setAttribute('aria-label', 'Retirer des favoris');
+    removeButton.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+    removeButton.addEventListener('click', () => toggleFavorite(identite, fav.id));
+    item.append(entryButton, removeButton);
+    favoritesList.append(item);
+  }
+}
+
+function openFavorites() {
+  favoritesDrawer.classList.add('open');
+}
+
+function closeFavorites() {
+  favoritesDrawer.classList.remove('open');
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeToggle.innerHTML = theme === 'dark'
+    ? '<svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.5 1.5M11.5 11.5 13 13M13 3l-1.5 1.5M4.5 11.5 3 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+    : '<svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.5A6 6 0 0 1 6.5 3 6 6 0 1 0 13 9.5z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+  themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Activer le thème clair' : 'Activer le thème sombre');
+}
+
+downloadJsonButton.addEventListener('click', () => {
+  if (!currentRawJson) return;
+  downloadFile(currentRawJson, 'identite.json', 'application/json');
+});
+
+exportCsvButton.addEventListener('click', () => {
+  if (!currentEntry) return;
+  const identite = currentEntry.data.identites[0];
+  if (!identite) return;
+  downloadFile(identityToCsv(identite), 'identite.csv', 'text/csv');
+});
+
+favoritesToggle.addEventListener('click', () => {
+  if (favoritesDrawer.classList.contains('open')) {
+    closeFavorites();
+  } else {
+    renderFavoritesList();
+    openFavorites();
+  }
+});
+
+favoritesClose.addEventListener('click', closeFavorites);
+
+themeToggle.addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem(THEME_KEY, next);
+  applyTheme(next);
+});
+
+applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+renderFavoritesList();

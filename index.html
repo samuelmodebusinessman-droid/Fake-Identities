@@ -14,6 +14,15 @@
       <p class="subtitle">Pour tests, QA et démos — export JSON — Groq / gpt-oss-120b</p>
     </header>
 
+    <div class="top-right-tools">
+      <button id="favorites-toggle" class="icon-button" type="button" aria-label="Ouvrir les favoris">
+        <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l2 4.2 4.5.6-3.3 3.2.8 4.5L8 11.8l-4 2.2.8-4.5L1.5 6.3l4.5-.6z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Basculer le thème">
+        <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.5A6 6 0 0 1 6.5 3 6 6 0 1 0 13 9.5z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+
     <aside id="history-drawer" class="history-drawer" aria-label="Historique">
       <div class="history-drawer-header">
         <h2>Historique</h2>
@@ -24,6 +33,15 @@
         </button>
       </div>
       <div id="history-list"></div>
+    </aside>
+    <aside id="favorites-drawer" class="favorites-drawer" aria-label="Favoris">
+      <div class="history-drawer-header">
+        <h2>Favoris</h2>
+        <button id="favorites-close" class="icon-button" type="button" aria-label="Fermer les favoris">
+          <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+      </div>
+      <div id="favorites-list"></div>
     </aside>
 
     <div class="workspace">
@@ -90,6 +108,14 @@
 
       <section id="results" class="panel section-droite" aria-labelledby="results-title">
         <h2 id="results-title">Résultat</h2>
+        <div class="results-tools">
+          <button id="download-json" class="icon-button" type="button" aria-label="Télécharger le JSON">
+            <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13h10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+          <button id="export-csv" class="icon-button" type="button" aria-label="Exporter en CSV">
+            <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h7l3 3v9H3zM10 2v3h3M5.5 8h5M5.5 11h5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          </button>
+        </div>
         <p id="results-empty" class="status">Aucun résultat pour l'instant — lance une génération.</p>
         <div id="cards"></div>
         <details>
