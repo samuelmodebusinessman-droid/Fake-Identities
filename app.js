@@ -37,7 +37,6 @@ Unless the user imposes a country, mix countries at random. Generate exactly the
 const apiKeyInput = document.getElementById('api-key');
 const apiKeyDetails = document.getElementById('api-key-details');
 const keyStatus = document.getElementById('key-status');
-const countInput = document.getElementById('count');
 const countrySelect = document.getElementById('country');
 const genderSelect = document.getElementById('gender');
 const ageGroupSelect = document.getElementById('age-group');
@@ -303,7 +302,7 @@ async function generate() {
   localStorage.setItem(STORAGE_KEY, apiKey);
   keyStatus.textContent = '(enregistrée)';
 
-  const count = Math.min(10, Math.max(1, parseInt(countInput.value, 10) || 1));
+  const count = 1;
   const countryEntry = COUNTRIES.find(([code]) => code === countrySelect.value);
   const noun = count > 1 ? 'identites' : 'identite';
   let userPrompt = countryEntry
