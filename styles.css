@@ -30,7 +30,7 @@ main#app {
   height: 100%;
   max-width: 1100px;
   margin: 0 auto;
-  padding: 1rem 1rem 5rem;
+  padding: 7rem 1rem 5rem;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -46,6 +46,16 @@ h1 {
 .subtitle {
   margin: 0.15rem 0 0;
   font-size: 0.8rem;
+}
+
+.prompt-fixed {
+  position: fixed;
+  top: 0.75rem;
+  left: 1rem;
+  right: 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  z-index: 10;
 }
 
 .workspace {
@@ -368,8 +378,7 @@ pre {
 
 @media (max-width: 760px) {
   main#app {
-    padding: 0.75rem;
-    padding-bottom: 4.5rem;
+    padding: 7rem 0.75rem 4.5rem;
   }
 
   .workspace {
