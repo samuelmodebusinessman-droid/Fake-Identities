@@ -16,11 +16,7 @@
     <div class="workspace">
       <section class="panel section-gauche" aria-labelledby="config-title">
         <h2 id="config-title">Configuration</h2>
-        <details id="api-key-details" class="key-details">
-          <summary>Clé API Groq <span id="key-status"></span></summary>
-          <input type="password" id="api-key" aria-label="Clé API Groq" placeholder="gsk_..." autocomplete="off">
-        </details>
-        <div class="field-row">
+        <div class="config-grid">
           <div class="field">
             <label for="count">Nombre d'identités</label>
             <input type="number" id="count" min="1" max="10" value="1">
@@ -29,8 +25,6 @@
             <label for="country">Pays (optionnel)</label>
             <select id="country"></select>
           </div>
-        </div>
-        <div class="field-row">
           <div class="field">
             <label for="gender">Genre</label>
             <select id="gender">
@@ -48,23 +42,27 @@
               <option value="sénior (50+ ans)">Sénior (50+)</option>
             </select>
           </div>
+          <div class="field">
+            <label for="creativity">Créativité</label>
+            <select id="creativity">
+              <option value="0.9" selected>Moyenne</option>
+              <option value="0.3">Faible</option>
+              <option value="1.5">Élevée</option>
+            </select>
+          </div>
+          <div class="field">
+            <span class="group-label">Champs en plus</span>
+            <label class="check"><input type="checkbox" name="extra" value="profession"> Profession</label>
+            <label class="check"><input type="checkbox" name="extra" value="financier"> Financier</label>
+            <label class="check"><input type="checkbox" name="extra" value="en_ligne"> Présence en ligne</label>
+          </div>
+          <details id="api-key-details" class="key-details config-span">
+            <summary>Clé API Groq <span id="key-status"></span></summary>
+            <input type="password" id="api-key" aria-label="Clé API Groq" placeholder="gsk_..." autocomplete="off">
+          </details>
+          <button id="generate" class="config-span" type="button">Générer</button>
+          <p id="status" class="status config-span" role="status"></p>
         </div>
-        <div class="field">
-          <label for="creativity">Créativité</label>
-          <select id="creativity">
-            <option value="0.9" selected>Moyenne</option>
-            <option value="0.3">Faible</option>
-            <option value="1.5">Élevée</option>
-          </select>
-        </div>
-        <div class="field">
-          <span class="group-label">Champs en plus</span>
-          <label class="check"><input type="checkbox" name="extra" value="profession"> Profession</label>
-          <label class="check"><input type="checkbox" name="extra" value="financier"> Financier</label>
-          <label class="check"><input type="checkbox" name="extra" value="en_ligne"> Présence en ligne</label>
-        </div>
-        <button id="generate" type="button">Générer</button>
-        <p id="status" class="status" role="status"></p>
       </section>
 
       <section id="results" class="panel section-droite" aria-labelledby="results-title">
