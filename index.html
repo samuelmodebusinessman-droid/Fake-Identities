@@ -13,6 +13,11 @@
       <p class="subtitle">Identités fictives cohérentes — Groq / gpt-oss-120b</p>
     </header>
 
+    <div class="field history-fixed">
+      <label for="history">Historique</label>
+      <select id="history"></select>
+    </div>
+
     <div class="workspace">
       <section class="panel section-gauche" aria-labelledby="config-title">
         <h2 id="config-title">Configuration</h2>
@@ -66,10 +71,6 @@
 
       <section id="results" class="panel section-droite" aria-labelledby="results-title">
         <h2 id="results-title">Résultat</h2>
-        <div class="field history-field">
-          <label for="history">Historique</label>
-          <select id="history"></select>
-        </div>
         <p id="results-empty" class="status">Aucun résultat pour l'instant — lance une génération.</p>
         <div id="cards"></div>
         <details>

@@ -1,6 +1,6 @@
 :root {
   --border: 0.5px solid #111;
-  --grid-size: 40px;
+  --grid-size: 64px;
 }
 
 * {
@@ -30,7 +30,7 @@ main#app {
   height: 100%;
   max-width: 1100px;
   margin: 0 auto;
-  padding: 1rem 1rem 11rem;
+  padding: 5rem 1rem 13rem;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -204,15 +204,16 @@ button:disabled {
 }
 
 #generate {
-  background: #000080;
-  border-color: #000080;
+  background: #00bcd4;
+  border-color: #00bcd4;
+  color: #000;
   min-width: 12rem;
 }
 
 #generate:hover {
   background: #fff;
-  color: #000080;
-  border-color: #000080;
+  color: #000;
+  border-color: #00bcd4;
 }
 
 .action-group {
@@ -380,9 +381,13 @@ pre {
   display: block;
 }
 
-.history-field {
-  max-width: 320px;
-  margin-bottom: 0.75rem;
+.history-fixed {
+  position: fixed;
+  top: 0.75rem;
+  left: 1rem;
+  width: min(320px, calc(100% - 2rem));
+  z-index: 10;
+  margin: 0;
 }
 
 .flip-button svg {
@@ -395,7 +400,7 @@ pre {
 
 @media (max-width: 760px) {
   main#app {
-    padding: 1rem 0.75rem 11rem;
+    padding: 5rem 0.75rem 13rem;
   }
 
   .workspace {
