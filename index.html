@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fake Identities</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Fake Identities</h1>
+      <p class="subtitle">Identités fictives cohérentes — Groq / gpt-oss-120b</p>
+    </header>
+
+    <section class="panel" aria-labelledby="config-title">
+      <h2 id="config-title">Configuration</h2>
+      <div class="field">
+        <label for="api-key">Clé API Groq</label>
+        <input type="password" id="api-key" placeholder="gsk_..." autocomplete="off">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="count">Nombre d'identités</label>
+          <input type="number" id="count" min="1" max="10" value="1">
+        </div>
+        <div class="field">
+          <label for="country">Pays (optionnel)</label>
+          <input type="text" id="country" placeholder="Ex : France, Japan...">
+        </div>
+      </div>
+      <button id="generate" type="button">Générer</button>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <section id="results" class="panel" hidden aria-labelledby="results-title">
+      <h2 id="results-title">Résultat</h2>
+      <div id="cards"></div>
+      <details>
+        <summary>JSON brut</summary>
+        <pre id="raw-json"></pre>
+      </details>
+      <button id="copy" type="button">Copier le JSON</button>
+    </section>
+
+    <p id="error" class="error" role="alert" hidden></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
