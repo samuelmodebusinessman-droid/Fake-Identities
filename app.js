@@ -41,7 +41,6 @@ const countryInput = document.getElementById('country');
 const generateButton = document.getElementById('generate');
 const statusEl = document.getElementById('status');
 const errorEl = document.getElementById('error');
-const resultsEl = document.getElementById('results');
 const cardsEl = document.getElementById('cards');
 const rawJsonEl = document.getElementById('raw-json');
 const copyButton = document.getElementById('copy');
@@ -79,20 +78,25 @@ function renderIdentities(identites) {
     const card = document.createElement('article');
     card.className = 'card';
 
+    const header = document.createElement('div');
+    header.className = 'card-header';
     const title = document.createElement('h3');
     title.textContent = `${civil.prenom || ''} ${civil.nom || ''}`.trim() || 'Identite';
+    const badge = document.createElement('span');
+    badge.className = 'country-badge';
+    badge.textContent = identite.pays || '?';
+    header.append(title, badge);
 
     const dl = document.createElement('dl');
     const fields = [
-      ['ID', identite.id],
-      ['Pays', identite.pays],
-      ['Sexe', civil.sexe],
       ['Naissance', civil.date_naissance ? `${civil.date_naissance} - ${civil.lieu_naissance || ''}` : ''],
       ['Nationalite', civil.nationalite],
       ['Signe astro', civil.signe_astrologique],
+      ['Sexe', civil.sexe],
       ['Adresse', coordonnees.adresse],
       ['Telephone', coordonnees.telephone],
       ['Email', coordonnees.email],
+      ['ID', identite.id],
     ];
     for (const [label, value] of fields) {
       const dt = document.createElement('dt');
@@ -102,7 +106,7 @@ function renderIdentities(identites) {
       dl.append(dt, dd);
     }
 
-    card.append(title, dl);
+    card.append(header, dl);
     cardsEl.append(card);
   }
 }
@@ -125,7 +129,8 @@ async function generate() {
     : `Generate ${count} fictitious ${noun}, with a random mix of countries.`;
 
   generateButton.disabled = true;
-  resultsEl.classList.add('is-empty');
+  cardsEl.textContent = '';
+  currentRawJson = '';
   resultsEmptyEl.hidden = false;
   statusEl.textContent = 'Generation en cours...';
 
@@ -172,7 +177,6 @@ async function generate() {
     currentRawJson = JSON.stringify(parsed, null, 2);
     rawJsonEl.textContent = currentRawJson;
     renderIdentities(parsed.identites);
-    resultsEl.classList.remove('is-empty');
     resultsEmptyEl.hidden = true;
     mobileSection = 'droite';
     applyMobileSection();

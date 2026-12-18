@@ -13,36 +13,38 @@
       <p class="subtitle">Identités fictives cohérentes — Groq / gpt-oss-120b</p>
     </header>
 
-    <section class="panel section-gauche" aria-labelledby="config-title">
-      <h2 id="config-title">Configuration</h2>
-      <details id="api-key-details" class="key-details">
-        <summary>Clé API Groq <span id="key-status"></span></summary>
-        <input type="password" id="api-key" aria-label="Clé API Groq" placeholder="gsk_..." autocomplete="off">
-      </details>
-      <div class="field-row">
-        <div class="field">
-          <label for="count">Nombre d'identités</label>
-          <input type="number" id="count" min="1" max="10" value="1">
+    <div class="workspace">
+      <section class="panel section-gauche" aria-labelledby="config-title">
+        <h2 id="config-title">Configuration</h2>
+        <details id="api-key-details" class="key-details">
+          <summary>Clé API Groq <span id="key-status"></span></summary>
+          <input type="password" id="api-key" aria-label="Clé API Groq" placeholder="gsk_..." autocomplete="off">
+        </details>
+        <div class="field-row">
+          <div class="field">
+            <label for="count">Nombre d'identités</label>
+            <input type="number" id="count" min="1" max="10" value="1">
+          </div>
+          <div class="field">
+            <label for="country">Pays (optionnel)</label>
+            <input type="text" id="country" placeholder="Ex : France, Japan...">
+          </div>
         </div>
-        <div class="field">
-          <label for="country">Pays (optionnel)</label>
-          <input type="text" id="country" placeholder="Ex : France, Japan...">
-        </div>
-      </div>
-      <button id="generate" type="button">Générer</button>
-      <p id="status" class="status" role="status"></p>
-    </section>
+        <button id="generate" type="button">Générer</button>
+        <p id="status" class="status" role="status"></p>
+      </section>
 
-    <section id="results" class="panel section-droite is-empty" aria-labelledby="results-title">
-      <h2 id="results-title">Résultat</h2>
-      <p id="results-empty" class="status">Aucun résultat pour l'instant — lance une génération.</p>
-      <div id="cards"></div>
-      <details>
-        <summary>JSON brut</summary>
-        <pre id="raw-json"></pre>
-      </details>
-      <button id="copy" type="button">Copier le JSON</button>
-    </section>
+      <section id="results" class="panel section-droite" aria-labelledby="results-title">
+        <h2 id="results-title">Résultat</h2>
+        <p id="results-empty" class="status">Aucun résultat pour l'instant — lance une génération.</p>
+        <div id="cards"></div>
+        <details>
+          <summary>JSON brut</summary>
+          <pre id="raw-json"></pre>
+        </details>
+        <button id="copy" type="button">Copier le JSON</button>
+      </section>
+    </div>
 
     <p id="error" class="error" role="alert" hidden></p>
     <button id="flip" class="flip-button" type="button" aria-label="Voir le résultat">
