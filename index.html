@@ -60,7 +60,6 @@
             <summary>Clé API Groq <span id="key-status"></span></summary>
             <input type="password" id="api-key" aria-label="Clé API Groq" placeholder="gsk_..." autocomplete="off">
           </details>
-          <button id="generate" class="config-span" type="button">Générer</button>
           <p id="status" class="status config-span" role="status"></p>
         </div>
       </section>
@@ -73,17 +72,20 @@
           <summary>JSON brut</summary>
           <pre id="raw-json"></pre>
         </details>
-        <button id="copy" type="button">Copier le JSON</button>
       </section>
     </div>
 
     <p id="error" class="error" role="alert" hidden></p>
-    <button id="flip" class="flip-button" type="button" aria-label="Voir le résultat">
-      <span>Flip</span>
-      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-        <path d="M2 8h11M9.5 3.5 14 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
-      </svg>
-    </button>
+    <div class="action-bar">
+      <button id="generate" type="button">Générer</button>
+      <button id="flip" class="flip-button" type="button" aria-label="Voir le résultat">
+        <span>Flip</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M2 8h11M9.5 3.5 14 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </button>
+      <button id="copy" type="button" disabled>Copier le JSON</button>
+    </div>
   </main>
   <script src="app.js"></script>
 </body>

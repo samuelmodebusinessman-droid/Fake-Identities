@@ -129,6 +129,33 @@ function clearError() {
   errorEl.textContent = '';
 }
 
+function hashCode(str) {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) {
+    h = (Math.imul(31, h) + str.charCodeAt(i)) | 0;
+  }
+  return Math.abs(h);
+}
+
+function avatarSvg(seed) {
+  let state = hashCode(String(seed)) || 1;
+  const next = () => {
+    state = (Math.imul(state, 1103515245) + 12345) | 0;
+    return Math.abs(state);
+  };
+  const cells = [];
+  for (let x = 0; x < 3; x++) {
+    for (let y = 0; y < 5; y++) {
+      if (next() % 2 === 0) {
+        cells.push([x, y]);
+        if (x < 2) cells.push([4 - x, y]);
+      }
+    }
+  }
+  const rects = cells.map(([x, y]) => `<rect x="${x * 12}" y="${y * 12}" width="12" height="12"/>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><rect width="60" height="60" fill="#faf9f5"/><g fill="#111111">${rects}</g></svg>`;
+}
+
 function renderIdentities(identites) {
   cardsEl.textContent = '';
   for (const identite of identites) {
@@ -137,14 +164,22 @@ function renderIdentities(identites) {
     const card = document.createElement('article');
     card.className = 'card';
 
+    const fullName = `${civil.prenom || ''} ${civil.nom || ''}`.trim() || 'Identite';
     const header = document.createElement('div');
-    header.className = 'card-header';
+    header.className = 'card-id-header';
+    const avatar = document.createElement('img');
+    avatar.className = 'avatar';
+    avatar.alt = 'Avatar fictif';
+    avatar.src = `data:image/svg+xml;utf8,${encodeURIComponent(avatarSvg(identite.id || fullName))}`;
+    const titleBlock = document.createElement('div');
+    titleBlock.className = 'card-id-title';
     const title = document.createElement('h3');
-    title.textContent = `${civil.prenom || ''} ${civil.nom || ''}`.trim() || 'Identite';
+    title.textContent = fullName;
     const badge = document.createElement('span');
     badge.className = 'country-badge';
     badge.textContent = identite.pays || '?';
-    header.append(title, badge);
+    titleBlock.append(title, badge);
+    header.append(avatar, titleBlock);
 
     const dl = document.createElement('dl');
     const fields = [
@@ -208,6 +243,7 @@ async function generate() {
   generateButton.disabled = true;
   cardsEl.textContent = '';
   currentRawJson = '';
+  copyButton.disabled = true;
   resultsEmptyEl.hidden = false;
   statusEl.textContent = 'Generation en cours...';
 
@@ -253,6 +289,7 @@ async function generate() {
 
     currentRawJson = JSON.stringify(parsed, null, 2);
     rawJsonEl.textContent = currentRawJson;
+    copyButton.disabled = false;
     renderIdentities(parsed.identites);
     resultsEmptyEl.hidden = true;
     mobileSection = 'droite';
