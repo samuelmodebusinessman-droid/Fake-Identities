@@ -404,7 +404,7 @@ pre {
   position: fixed;
   top: 0;
   bottom: 0;
-  left: max(0px, calc(50% - 550px));
+  left: 0;
   width: 320px;
   max-width: 85vw;
   background: #fff;
