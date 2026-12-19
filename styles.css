@@ -633,3 +633,16 @@ html[data-theme='dark'] input[type='checkbox']:checked {
 html[data-theme='dark'] input[type='checkbox']::after {
   background: #1e1e1e;
 }
+
+.results-nav {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.drawer-section-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 1rem 0 0.5rem;
+}

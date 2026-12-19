@@ -32,3 +32,4 @@ Les générations sont sauvegardées automatiquement dans le localStorage (histo
 - **Thème sombre** : bascule clair/sombre, mémorisée dans le localStorage
 - **Favoris** : étoile sur chaque carte, panneau latéral dédié
 - **Image JPEG** : télécharge la carte d'identité en image JPEG
+- **Navigation résultats** : boutons gauche/droite sous le panneau pour parcourir les générations précédentes ; downloads JSON et image **PNG** à cet endroit ; bibliothèque unique (favoris + historique) dans le panneau latéral.

@@ -62,10 +62,9 @@ const historyClose = document.getElementById('history-close');
 const historyList = document.getElementById('history-list');
 const downloadJsonButton = document.getElementById('download-json');
 const exportCsvButton = document.getElementById('export-csv');
-const downloadJpegButton = document.getElementById('download-jpeg');
-const favoritesToggle = document.getElementById('favorites-toggle');
-const favoritesDrawer = document.getElementById('favorites-drawer');
-const favoritesClose = document.getElementById('favorites-close');
+const downloadImageButton = document.getElementById('download-image');
+const prevEntryButton = document.getElementById('prev-entry');
+const nextEntryButton = document.getElementById('next-entry');
 const favoritesList = document.getElementById('favorites-list');
 const themeToggle = document.getElementById('theme-toggle');
 
@@ -280,7 +279,9 @@ function refreshHistoryList() {
     const entryButton = document.createElement('button');
     entryButton.className = 'history-entry';
     entryButton.type = 'button';
-    entryButton.textContent = `${new Date(entry.date).toLocaleString('fr-FR')} — ${entry.count} identité(s)`;
+    const entryIdentite = entry.data.identites[0] || {};
+    const entryCivil = entryIdentite.etat_civil || {};
+    entryButton.textContent = `${entryCivil.prenom || ''} ${entryCivil.nom || ''} — ${new Date(entry.date).toLocaleDateString('fr-FR')}`.trim();
     entryButton.addEventListener('click', () => {
       displayEntry(entry);
       closeHistory();
@@ -311,6 +312,7 @@ function closeHistory() {
 
 function displayEntry(entry) {
   currentEntry = entry;
+  updateNavButtons();
   currentRawJson = JSON.stringify(entry.data, null, 2);
   rawJsonEl.textContent = currentRawJson;
   renderIdentities(entry.data.identites);
@@ -570,7 +572,7 @@ function renderFavoritesList() {
     entryButton.textContent = `${civil.prenom || ''} ${civil.nom || ''} — ${new Date(fav.date).toLocaleDateString('fr-FR')}`.trim();
     entryButton.addEventListener('click', () => {
       displayEntry(fav);
-      closeFavorites();
+      closeHistory();
     });
     const removeButton = document.createElement('button');
     removeButton.className = 'history-entry-delete';
@@ -581,14 +583,6 @@ function renderFavoritesList() {
     item.append(entryButton, removeButton);
     favoritesList.append(item);
   }
-}
-
-function openFavorites() {
-  favoritesDrawer.classList.add('open');
-}
-
-function closeFavorites() {
-  favoritesDrawer.classList.remove('open');
 }
 
 function applyTheme(theme) {
@@ -610,17 +604,6 @@ exportCsvButton.addEventListener('click', () => {
   if (!identite) return;
   downloadFile(identityToCsv(identite), 'identite.csv', 'text/csv');
 });
-
-favoritesToggle.addEventListener('click', () => {
-  if (favoritesDrawer.classList.contains('open')) {
-    closeFavorites();
-  } else {
-    renderFavoritesList();
-    openFavorites();
-  }
-});
-
-favoritesClose.addEventListener('click', closeFavorites);
 
 themeToggle.addEventListener('click', () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -644,7 +627,7 @@ async function loadImageForCanvas(src) {
   return img;
 }
 
-async function downloadCardJpeg() {
+async function downloadCardPng() {
   if (!currentEntry) return;
   const identite = currentEntry.data.identites[0];
   if (!identite) return;
@@ -696,15 +679,35 @@ async function downloadCardJpeg() {
   ctx.font = '20px Arial';
   ctx.fillStyle = '#111111';
   lines.forEach((line, i) => ctx.fillText(line, 40, 230 + i * 42, 820));
-  const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+  const dataUrl = canvas.toDataURL('image/png');
   const a = document.createElement('a');
   a.href = dataUrl;
-  a.download = 'identite.jpg';
+  a.download = 'identite.png';
   document.body.append(a);
   a.click();
   a.remove();
 }
 
-downloadJpegButton.addEventListener('click', () => {
-  downloadCardJpeg().catch(() => showError('Export JPEG impossible pour cette identite.'));
+downloadImageButton.addEventListener('click', () => {
+  downloadCardPng().catch(() => showError('Export image impossible pour cette identite.'));
 });
+
+function navigateHistory(direction) {
+  const history = loadHistory();
+  if (history.length === 0 || !currentEntry) return;
+  const index = history.findIndex((e) => e.id === currentEntry.id);
+  if (index === -1) return;
+  const nextIndex = index + direction;
+  if (nextIndex < 0 || nextIndex >= history.length) return;
+  displayEntry(history[nextIndex]);
+}
+
+function updateNavButtons() {
+  const history = loadHistory();
+  const index = currentEntry ? history.findIndex((e) => e.id === currentEntry.id) : -1;
+  prevEntryButton.disabled = index === -1 || index >= history.length - 1;
+  nextEntryButton.disabled = index <= 0;
+}
+
+prevEntryButton.addEventListener('click', () => navigateHistory(1));
+nextEntryButton.addEventListener('click', () => navigateHistory(-1));

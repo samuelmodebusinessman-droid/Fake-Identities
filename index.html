@@ -15,33 +15,24 @@
     </header>
 
     <div class="top-right-tools">
-      <button id="favorites-toggle" class="icon-button" type="button" aria-label="Ouvrir les favoris">
-        <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l2 4.2 4.5.6-3.3 3.2.8 4.5L8 11.8l-4 2.2.8-4.5L1.5 6.3l4.5-.6z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
-      </button>
       <button id="theme-toggle" class="icon-button" type="button" aria-label="Basculer le thème">
         <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.5A6 6 0 0 1 6.5 3 6 6 0 1 0 13 9.5z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
       </button>
     </div>
 
-    <aside id="history-drawer" class="history-drawer" aria-label="Historique">
+    <aside id="history-drawer" class="history-drawer" aria-label="Mes identités">
       <div class="history-drawer-header">
-        <h2>Historique</h2>
-        <button id="history-close" class="icon-button" type="button" aria-label="Fermer l'historique">
+        <h2>Mes identités</h2>
+        <button id="history-close" class="icon-button" type="button" aria-label="Fermer">
           <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">
             <path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5"/>
           </svg>
         </button>
       </div>
-      <div id="history-list"></div>
-    </aside>
-    <aside id="favorites-drawer" class="favorites-drawer" aria-label="Favoris">
-      <div class="history-drawer-header">
-        <h2>Favoris</h2>
-        <button id="favorites-close" class="icon-button" type="button" aria-label="Fermer les favoris">
-          <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-        </button>
-      </div>
+      <h3 class="drawer-section-title">Favoris</h3>
       <div id="favorites-list"></div>
+      <h3 class="drawer-section-title">Historique</h3>
+      <div id="history-list"></div>
     </aside>
 
     <div class="workspace">
@@ -109,14 +100,8 @@
       <section id="results" class="panel section-droite" aria-labelledby="results-title">
         <h2 id="results-title">Résultat</h2>
         <div class="results-tools">
-          <button id="download-json" class="icon-button" type="button" aria-label="Télécharger le JSON">
-            <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13h10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-          </button>
           <button id="export-csv" class="icon-button" type="button" aria-label="Exporter en CSV">
             <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h7l3 3v9H3zM10 2v3h3M5.5 8h5M5.5 11h5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
-          </button>
-          <button id="download-jpeg" class="icon-button" type="button" aria-label="Télécharger en image JPEG">
-            <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="10" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6" cy="6.5" r="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M2 11l4-4 3 3 3-3 2 2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
           </button>
         </div>
         <p id="results-empty" class="status">Aucun résultat pour l'instant — lance une génération.</p>
@@ -125,6 +110,20 @@
           <summary>JSON brut</summary>
           <pre id="raw-json"></pre>
         </details>
+        <div class="results-nav">
+          <button id="prev-entry" class="icon-button" type="button" aria-label="Génération précédente">
+            <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+          <button id="next-entry" class="icon-button" type="button" aria-label="Génération suivante">
+            <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+          <button id="download-json" class="icon-button" type="button" aria-label="Télécharger le JSON">
+            <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13h10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+          <button id="download-image" class="icon-button" type="button" aria-label="Télécharger en image PNG">
+            <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="10" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6" cy="6.5" r="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M2 11l4-4 3 3 3-3 2 2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+        </div>
       </section>
     </div>
 
@@ -134,7 +133,7 @@
       <textarea id="custom-prompt" rows="2" placeholder="Ex : chef cuisinier passionné, lunettes, amour du jazz..."></textarea>
     </div>
     <div class="action-bar">
-      <button id="history-toggle" class="icon-button" type="button" aria-label="Ouvrir l'historique" aria-expanded="false">
+      <button id="history-toggle" class="icon-button" type="button" aria-label="Ouvrir la bibliothèque" aria-expanded="false">
         <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">
           <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
           <path d="M8 4v4l3 2" fill="none" stroke="currentColor" stroke-width="1.5"/>
