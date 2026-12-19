@@ -646,3 +646,31 @@ html[data-theme='dark'] input[type='checkbox']::after {
   letter-spacing: 0.05em;
   margin: 1rem 0 0.5rem;
 }
+
+.results-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 0;
+  flex: 1;
+}
+
+.results-column #results {
+  flex: 1;
+  min-height: 0;
+}
+
+.results-column .results-nav {
+  margin-top: 0;
+  flex: none;
+}
+
+@media (max-width: 760px) {
+  .results-column {
+    display: none;
+  }
+
+  main[data-mobile-section="droite"] .results-column {
+    display: flex;
+  }
+}

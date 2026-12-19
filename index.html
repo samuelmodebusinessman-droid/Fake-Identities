@@ -100,19 +100,16 @@
         </div>
       </section>
 
-      <section id="results" class="panel section-droite" aria-labelledby="results-title">
-        <h2 id="results-title">Résultat</h2>
-        <div class="results-tools">
-          <button id="export-csv" class="icon-button" type="button" aria-label="Exporter en CSV">
-            <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h7l3 3v9H3zM10 2v3h3M5.5 8h5M5.5 11h5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
-          </button>
-        </div>
-        <p id="results-empty" class="status">Aucun résultat pour l'instant — lance une génération.</p>
-        <div id="cards"></div>
-        <details>
-          <summary>JSON brut</summary>
-          <pre id="raw-json"></pre>
-        </details>
+      <div class="results-column">
+        <section id="results" class="panel section-droite" aria-labelledby="results-title">
+          <h2 id="results-title">Résultat</h2>
+          <p id="results-empty" class="status">Aucun résultat pour l'instant — lance une génération.</p>
+          <div id="cards"></div>
+          <details>
+            <summary>JSON brut</summary>
+            <pre id="raw-json"></pre>
+          </details>
+        </section>
         <div class="results-nav">
           <button id="prev-entry" class="icon-button" type="button" aria-label="Génération précédente">
             <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
@@ -126,8 +123,11 @@
           <button id="download-image" class="icon-button" type="button" aria-label="Télécharger en image PNG">
             <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="10" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6" cy="6.5" r="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M2 11l4-4 3 3 3-3 2 2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
           </button>
+          <button id="export-csv" class="icon-button" type="button" aria-label="Exporter en CSV">
+            <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h7l3 3v9H3zM10 2v3h3M5.5 8h5M5.5 11h5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          </button>
         </div>
-      </section>
+      </div>
     </div>
 
     <p id="error" class="error" role="alert" hidden></p>
