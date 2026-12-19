@@ -115,6 +115,9 @@
           <button id="export-csv" class="icon-button" type="button" aria-label="Exporter en CSV">
             <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h7l3 3v9H3zM10 2v3h3M5.5 8h5M5.5 11h5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
           </button>
+          <button id="download-jpeg" class="icon-button" type="button" aria-label="Télécharger en image JPEG">
+            <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="10" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6" cy="6.5" r="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M2 11l4-4 3 3 3-3 2 2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
         </div>
         <p id="results-empty" class="status">Aucun résultat pour l'instant — lance une génération.</p>
         <div id="cards"></div>
@@ -137,7 +140,10 @@
           <path d="M8 4v4l3 2" fill="none" stroke="currentColor" stroke-width="1.5"/>
         </svg>
       </button>
-      <button id="generate" type="button">Générer</button>
+      <button id="generate" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" fill="currentColor"/></svg>
+        Générer
+      </button>
       <div class="action-group">
         <button id="flip" class="flip-button" type="button" aria-label="Voir le résultat">
           <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">

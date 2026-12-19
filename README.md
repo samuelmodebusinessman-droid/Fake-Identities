@@ -31,3 +31,4 @@ Les générations sont sauvegardées automatiquement dans le localStorage (histo
 - **Export CSV** : exporte l'identité en fichier `.csv` pour tableurs
 - **Thème sombre** : bascule clair/sombre, mémorisée dans le localStorage
 - **Favoris** : étoile sur chaque carte, panneau latéral dédié
+- **Image JPEG** : télécharge la carte d'identité en image JPEG

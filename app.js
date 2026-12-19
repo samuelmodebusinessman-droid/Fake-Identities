@@ -62,6 +62,7 @@ const historyClose = document.getElementById('history-close');
 const historyList = document.getElementById('history-list');
 const downloadJsonButton = document.getElementById('download-json');
 const exportCsvButton = document.getElementById('export-csv');
+const downloadJpegButton = document.getElementById('download-jpeg');
 const favoritesToggle = document.getElementById('favorites-toggle');
 const favoritesDrawer = document.getElementById('favorites-drawer');
 const favoritesClose = document.getElementById('favorites-close');
@@ -629,3 +630,81 @@ themeToggle.addEventListener('click', () => {
 
 applyTheme(localStorage.getItem(THEME_KEY) || 'light');
 renderFavoritesList();
+
+async function loadImageForCanvas(src) {
+  const response = await fetch(src);
+  const blob = await response.blob();
+  const url = URL.createObjectURL(blob);
+  const img = new Image();
+  await new Promise((resolve, reject) => {
+    img.onload = resolve;
+    img.onerror = reject;
+    img.src = url;
+  });
+  return img;
+}
+
+async function downloadCardJpeg() {
+  if (!currentEntry) return;
+  const identite = currentEntry.data.identites[0];
+  if (!identite) return;
+  const canvas = document.createElement('canvas');
+  canvas.width = 900;
+  canvas.height = 560;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, 900, 560);
+  ctx.strokeStyle = '#111111';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(1, 1, 898, 558);
+  let avatarImg = null;
+  const avatarEl = document.querySelector('.avatar');
+  if (avatarEl && avatarEl.src) {
+    try {
+      avatarImg = await loadImageForCanvas(avatarEl.src);
+    } catch (_) {
+      avatarImg = null;
+    }
+  }
+  if (!avatarImg) {
+    try {
+      avatarImg = await loadImageForCanvas(`data:image/svg+xml;utf8,${encodeURIComponent(avatarSvg(identite.id || 'identite'))}`);
+    } catch (_) {
+      avatarImg = null;
+    }
+  }
+  if (avatarImg) ctx.drawImage(avatarImg, 40, 40, 120, 120);
+  const civil = identite.etat_civil || {};
+  const coordonnees = identite.coordonnees || {};
+  ctx.fillStyle = '#111111';
+  ctx.font = 'bold 32px Arial';
+  ctx.fillText(`${civil.prenom || ''} ${civil.nom || ''}`.trim() || 'Identite', 180, 80, 620);
+  ctx.fillStyle = '#000000';
+  ctx.fillRect(180, 100, 56, 30);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '18px Arial';
+  ctx.fillText(identite.pays || '?', 192, 121);
+  const lines = [
+    `Naissance : ${civil.date_naissance || ''} - ${civil.lieu_naissance || ''}`,
+    `Nationalite : ${civil.nationalite || ''}`,
+    `Signe astro : ${civil.signe_astrologique || ''}`,
+    `Adresse : ${coordonnees.adresse || ''}`,
+    `Telephone : ${coordonnees.telephone || ''}`,
+    `Email : ${coordonnees.email || ''}`,
+    `Centres interet : ${Array.isArray(identite.centres_interet) ? identite.centres_interet.join(', ') : ''}`,
+  ];
+  ctx.font = '20px Arial';
+  ctx.fillStyle = '#111111';
+  lines.forEach((line, i) => ctx.fillText(line, 40, 230 + i * 42, 820));
+  const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+  const a = document.createElement('a');
+  a.href = dataUrl;
+  a.download = 'identite.jpg';
+  document.body.append(a);
+  a.click();
+  a.remove();
+}
+
+downloadJpegButton.addEventListener('click', () => {
+  downloadCardJpeg().catch(() => showError('Export JPEG impossible pour cette identite.'));
+});

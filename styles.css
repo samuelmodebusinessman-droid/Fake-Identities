@@ -212,6 +212,10 @@ button:disabled {
   border-color: #0097a7;
   color: #fff;
   min-width: 12rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
 }
 
 #generate:hover {
@@ -436,6 +440,9 @@ pre {
 .history-entry {
   flex: 1;
   min-width: 0;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
   text-align: left;
   text-transform: none;
   letter-spacing: 0;
@@ -454,8 +461,8 @@ pre {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
   padding: 0;
   flex: none;
 }
