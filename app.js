@@ -660,12 +660,12 @@ async function downloadCardPng() {
   const civil = identite.etat_civil || {};
   const coordonnees = identite.coordonnees || {};
   ctx.fillStyle = '#111111';
-  ctx.font = 'bold 32px Arial';
+  ctx.font = 'bold 32px "Plus Jakarta Sans", Arial';
   ctx.fillText(`${civil.prenom || ''} ${civil.nom || ''}`.trim() || 'Identite', 180, 80, 620);
   ctx.fillStyle = '#000000';
   ctx.fillRect(180, 100, 56, 30);
   ctx.fillStyle = '#ffffff';
-  ctx.font = '18px Arial';
+  ctx.font = '18px "Plus Jakarta Sans", Arial';
   ctx.fillText(identite.pays || '?', 192, 121);
   const lines = [
     `Naissance : ${civil.date_naissance || ''} - ${civil.lieu_naissance || ''}`,
@@ -676,7 +676,7 @@ async function downloadCardPng() {
     `Email : ${coordonnees.email || ''}`,
     `Centres interet : ${Array.isArray(identite.centres_interet) ? identite.centres_interet.join(', ') : ''}`,
   ];
-  ctx.font = '20px Arial';
+  ctx.font = '20px "Plus Jakarta Sans", Arial';
   ctx.fillStyle = '#111111';
   lines.forEach((line, i) => ctx.fillText(line, 40, 230 + i * 42, 820));
   const dataUrl = canvas.toDataURL('image/png');
